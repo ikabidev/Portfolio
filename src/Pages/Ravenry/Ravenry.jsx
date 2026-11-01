@@ -62,7 +62,7 @@ export default function Ravenry() {
             <label className="heading-cinzel text-xs leading-none text-gold/80">
               Your Raven's Mark (email)
             </label>
-            <input ype="email" name="user_email" required placeholder="you@example.com" className="font-script rounded-md border border-gold/25 bg-ink/60 px-4 py-2.5 text-lg text-parchment placeholder:text-parchment-dim/50 transition-all focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"/>
+            <input type="email" name="user_email" required placeholder="you@example.com" className="font-script rounded-md border border-gold/25 bg-ink/60 px-4 py-2.5 text-lg text-parchment placeholder:text-parchment-dim/50 transition-all focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"/>
           </div>
           <div className="flex flex-col gap-1">
             <label className="heading-cinzel text-xs leading-none text-gold/80">
