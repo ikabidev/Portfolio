@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kabiwebfolio.netlify.app/sitemap.xml
+Sitemap: https://ikabidev.app/sitemap.xml
