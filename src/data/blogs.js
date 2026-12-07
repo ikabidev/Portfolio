@@ -33,5 +33,13 @@ export const BLOGS = [
     //image: KERALA,
     url: "https://medium.com/@kabileshgs/ollama-a-guide-to-run-llms-locally-14cba357132d",
     tag: "Tech",
+  },
+  {
+    id : "how-git-works-a-time-machine-for-code",
+    title: "How Git Works : A Time Machine for Code",
+    excerpt: "An in-depth exploration of Git's inner workings, explaining how it functions as a time machine for code.",
+    //image: KERALA,
+    url: "https://medium.com/@kabileshgs/how-git-works-a-time-machine-for-code-0e61bab3bd0e?sharedUserId=kabileshgs",
+    tag: "Tech",
   }
 ];

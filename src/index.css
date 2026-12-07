@@ -256,8 +256,165 @@
 }
 
 /* ============================================================
+   THE CITADEL, sealed scrolls
+   ============================================================ */
+
+/* scroll rollers along the top and bottom edge of a card */
+.scroll-card::before,
+.scroll-card::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 7px;
+  z-index: 20;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #efe6cd, #b3a482 55%, #6b5a3a);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+.scroll-card::before {
+  top: 4px;
+}
+.scroll-card::after {
+  bottom: 4px;
+}
+
+.scroll-card {
+  animation: rise-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* warm candlelight that follows the cursor, positioned by --x and --y from JS */
+.candle-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--x, 50%) var(--y, 50%), rgba(233, 105, 47, 0.18), transparent 70%);
+  transition: opacity 0.4s ease;
+}
+.scroll-card:hover .candle-glow {
+  opacity: 1;
+}
+
+/* a quill sweeps left to right and the excerpt appears behind it, as if written */
+.scroll-body {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s ease-in-out;
+}
+.quill-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  color: var(--color-gold-bright);
+  font-size: 1.4rem;
+  transform: translateX(-100%);
+  transition: transform 1.2s ease-in-out, opacity 0.4s ease 1.2s;
+}
+.quill-track svg {
+  transform: translate(60%, -40%);
+  filter: drop-shadow(0 0 6px rgba(201, 162, 39, 0.6));
+}
+.scroll-hint {
+  transition: opacity 0.3s ease;
+}
+.scroll-card:hover .scroll-body,
+.scroll-card:focus-visible .scroll-body {
+  clip-path: inset(0 0 0 0);
+}
+.scroll-card:hover .quill-track,
+.scroll-card:focus-visible .quill-track {
+  transform: translateX(0);
+  opacity: 0;
+}
+.scroll-card:hover .scroll-hint,
+.scroll-card:focus-visible .scroll-hint {
+  opacity: 0;
+}
+
+/* touch screens can't hover, so show the excerpt without the quill */
+@media (hover: none) {
+  .scroll-body {
+    clip-path: none;
+  }
+  .scroll-hint,
+  .quill-track {
+    display: none;
+  }
+}
+
+/* ============================================================
+   CASTERLY ROCK, gold coins
+   ============================================================ */
+
+/* milled gold rim around a dark stamped face */
+.gold-coin {
+  position: relative;
+  padding: 4px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: conic-gradient(#8a6d1f, #f4e3a1, #c9a227, #8a6d1f, #f4e3a1, #c9a227, #8a6d1f);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.7), 0 0 14px rgba(201, 162, 39, 0.15);
+}
+.coin-face {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 35%, #2a2216, var(--color-ink) 75%);
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+/* a band of light that sweeps across the coin on hover */
+.gold-coin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 246, 208, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.group:hover .gold-coin {
+  animation: coin-flip 0.9s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.group:hover .gold-coin::after {
+  transition: transform 0.9s ease 0.3s;
+  transform: translateX(120%);
+}
+
+/* soft gold light pooled under a row of coins */
+.treasure-glow {
+  background: radial-gradient(ellipse 42% 50% at 50% 50%, rgba(201, 162, 39, 0.13), transparent 100%);
+}
+
+/* coins stay hidden until their vault scrolls into view, then drop in */
+.coin-drop {
+  opacity: 0;
+}
+[data-open] .coin-drop {
+  animation: coin-drop 0.7s cubic-bezier(0.3, 0.8, 0.4, 1) both;
+}
+
+/* ============================================================
    KEYFRAMES
    ============================================================ */
+@keyframes coin-flip {
+  from { transform: perspective(400px) rotateY(0); }
+  to { transform: perspective(400px) rotateY(360deg); }
+}
+
+@keyframes coin-drop {
+  0% { opacity: 0; transform: translateY(-48px); }
+  55% { opacity: 1; transform: translateY(5px); }
+  75% { transform: translateY(-3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes ember-rise {
   0% {
     transform: translateY(0) translateX(0) scale(1);
