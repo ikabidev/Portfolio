@@ -1,3 +1,4 @@
+import { GiQuillInk } from "react-icons/gi";
 import RealmPage from "../../Components/layout/RealmPage";
 import { BLOGS } from "../../data/blogs";
 import BG from "../../assets/grainy BG.jpg";
@@ -21,20 +22,18 @@ export default function Citadel() {
             <img src={SIGIL} alt="" aria-hidden="true" className="pointer-events-none absolute -right-8 -bottom-8 w-40 opacity-[0.05] select-none" />
             <span className="candle-glow" aria-hidden="true" />
 
-            <span className="wax-seal" aria-hidden="true">
-              <span className="wax-seal-half wax-seal-left"><img src={SIGIL} alt="" /></span>
-              <span className="wax-seal-half wax-seal-right"><img src={SIGIL} alt="" /></span>
-            </span>
-
             <div className="relative z-10 flex flex-1 flex-col px-5 pt-7 pb-6">
-              <h3 className="heading-deco pr-16 text-xl leading-snug">{b.title}</h3>
+              <h3 className="heading-deco text-xl leading-snug">{b.title}</h3>
               <span className="mt-3 flex w-max border rounded-md border-gold/40 bg-ink/80 px-2.5 py-0.5 text-[0.5rem] uppercase tracking-widest text-gold-bright/90">
                 {b.tag}
               </span>
 
               <div className="relative mt-3 flex flex-1 flex-col">
-                <span className="scroll-hint font-script absolute inset-0 flex items-center text-sm text-parchment-dim/70">
-                  Sealed by the maesters : break the seal to read.
+                <span className="scroll-hint font-script absolute inset-0 flex items-center pl-8 text-sm text-parchment-dim/70">
+                  The maester&apos;s quill waits to write this tale.
+                </span>
+                <span className="quill-track" aria-hidden="true">
+                  <GiQuillInk />
                 </span>
                 <div className="scroll-body flex flex-1 flex-col">
                   <p className="flex-1 text-sm text-parchment">{b.excerpt}</p>
